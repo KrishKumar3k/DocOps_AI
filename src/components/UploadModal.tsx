@@ -148,6 +148,35 @@ export const UploadModal: React.FC = () => {
             )}
           </div>
 
+          {/* Quick Sample Presets */}
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-semibold text-slate-700 flex items-center justify-between">
+              <span>Or Select a Sample Preset to Ingest:</span>
+              <span className="text-[10px] text-brand-600 font-normal">Instant 1-Click Load</span>
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { name: 'National Infrastructure Tender 2026', cat: 'Tender' as const, size: '14.8 MB' },
+                { name: 'Vendor Master Agreement — Apex Systems', cat: 'Contract' as const, size: '3.2 MB' },
+                { name: 'University State Procurement Policy', cat: 'Policy' as const, size: '6.1 MB' },
+                { name: 'CleanTech Federal Grant Guidelines', cat: 'Grant' as const, size: '5.7 MB' },
+              ].map((sample) => (
+                <button
+                  key={sample.name}
+                  type="button"
+                  onClick={() => {
+                    setFileName(sample.name);
+                    setCategory(sample.cat);
+                  }}
+                  className="p-2 text-left bg-slate-50 hover:bg-brand-50/70 border border-slate-200 hover:border-brand-300 rounded-lg transition-all"
+                >
+                  <div className="font-semibold text-slate-800 text-[11px] truncate">{sample.name}</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">{sample.cat} • {sample.size}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Document Details Form */}
           <div className="space-y-3">
             <div>
