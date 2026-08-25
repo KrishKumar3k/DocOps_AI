@@ -62,13 +62,24 @@ export const ExportReportModal: React.FC = () => {
     link.href = url;
     link.download = `DocOps_Compliance_Report_${new Date().toISOString().split('T')[0]}.md`;
     link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast('Executive Report downloaded as Markdown.', 'success');
+  };
+
+  const sanitizeCSVCell = (val: string | number | undefined) => {
+    if (val === undefined || val === null) return '""';
+    const str = String(val).replace(/"/g, '""');
+    // Prevent CSV formula injection if value starts with =, +, -, @, \t, \r
+    if (/^[=+\-@\t\r]/.test(str)) {
+      return `"'${str}"`;
+    }
+    return `"${str}"`;
   };
 
   const handleDownloadCSV = () => {
     let csv = `Code,Title,Category,Status,Confidence,Document,Page,Gap Description\n`;
     requirements.forEach((r) => {
-      csv += `"${r.code}","${r.title.replace(/"/g, '""')}","${r.category}","${r.status}","${r.confidenceScore}%","${r.docTitle.replace(/"/g, '""')}",${r.sourcePage},"${(r.gapDescription || '').replace(/"/g, '""')}"\n`;
+      csv += `${sanitizeCSVCell(r.code)},${sanitizeCSVCell(r.title)},${sanitizeCSVCell(r.category)},${sanitizeCSVCell(r.status)},${sanitizeCSVCell(`${r.confidenceScore}%`)},${sanitizeCSVCell(r.docTitle)},${r.sourcePage},${sanitizeCSVCell(r.gapDescription || '')}\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -77,6 +88,7 @@ export const ExportReportModal: React.FC = () => {
     link.href = url;
     link.download = `DocOps_Requirements_Matrix_${new Date().toISOString().split('T')[0]}.csv`;
     link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast('Requirements matrix exported to CSV.', 'success');
   };
 

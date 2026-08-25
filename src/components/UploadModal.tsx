@@ -35,6 +35,10 @@ export const UploadModal: React.FC = () => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const selected = e.target.files[0];
+      if (selected.size > 100 * 1024 * 1024) {
+        alert('File size exceeds maximum allowed threshold of 100 MB.');
+        return;
+      }
       setFile(selected);
       setFileName(selected.name.replace(/\.[^/.]+$/, ''));
     }
@@ -45,6 +49,10 @@ export const UploadModal: React.FC = () => {
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const dropped = e.dataTransfer.files[0];
+      if (dropped.size > 100 * 1024 * 1024) {
+        alert('File size exceeds maximum allowed threshold of 100 MB.');
+        return;
+      }
       setFile(dropped);
       setFileName(dropped.name.replace(/\.[^/.]+$/, ''));
     }
