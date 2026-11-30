@@ -1,71 +1,122 @@
-# DocOps AI — Enterprise Document Intelligence & Decision Platform
+DocOps AI — Enterprise Document Intelligence & Decision Platform
 
-> **From Documents → Decisions → Actions**
+«From Documents → Decisions → Actions»
 
-DocOps AI transforms complex enterprise documents such as tenders, contracts, compliance frameworks, policies, procurement guidelines, grants, and institutional SOPs into structured, actionable intelligence.
+DocOps AI is an enterprise document intelligence platform that transforms complex documents into structured, actionable insights.
 
----
-
-## 🌟 Key Features
-
-- **Executive Overview & Dynamic Readiness Gauge**: Deterministic compliance score dynamically weighted across evidence coverage, open risks, and clause discrepancies.
-- **Document Intelligence Vault**: Ingest PDF, DOCX, and XLSX files with live multi-stage AI extraction (OCR → Requirements & Risks → Gap & Evidence Mapping).
-- **Deep Document Analysis**: Detailed breakdown featuring AI Executive Summaries, Key Findings, Chronological Deadlines, and Bidder Eligibility Matrices.
-- **Requirements & Compliance Matrix**: Clause-level compliance tracking with confidence tagging (`Verified`, `Inferred`, `Uncertain`), gap auditing, and evidence attachment.
-- **Risks & Conflict Detection Engine**: Side-by-side clause discrepancy comparator with pre-bid clarification query letter drafting and liability exposure calculation.
-- **Evidence & Credentials Repository**: Audit-ready vault for ISO certifications, SOC 2 reports, audited financials, and credentials.
-- **Action Items & Resolution Management**: Dual Kanban Board and Table List views for assigning and tracking gap mitigations.
-- **Workflow Automation Pipelines**: 5-stage automated pipeline with live execution simulation, confidence threshold gates, and reviewer role assignments.
-- **Ask DocOps AI**: Conversational assistant strictly grounded in document context with verbatim OCR page citations.
-- **Intelligence & SLA Analytics**: Recharts data visualizations for readiness trends, risk distributions, and requirement completion metrics.
-- **Global Search (Ctrl + K / Cmd + K)**: Universal keyboard-driven search across all documents, requirements, risks, actions, and evidence.
+It helps users analyze tenders, contracts, compliance frameworks, policies, procurement guidelines, grants, and institutional SOPs through AI-powered document analysis, compliance tracking, risk identification, and evidence management.
 
 ---
 
-## 🛠️ Tech Stack
+📑 Table of Contents
 
-- **Framework**: React 18 with TypeScript & Vite
-- **Styling**: Tailwind CSS & Vanilla CSS Design Tokens
-- **Icons**: Lucide React
-- **Charts**: Recharts
-- **Typography**: Inter & JetBrains Mono
+- "Key Features" (#-key-features)
+- "Technology Stack" (#️-technology-stack)
+- "Getting Started" (#-getting-started)
+- "Production Build" (#-production-build)
+- "Security and Privacy" (#-security-and-privacy-governance)
 
 ---
 
-## 🚀 Getting Started
+🌟 Key Features
 
-### Prerequisites
+1. Document Intelligence
 
-- Node.js (v18+ recommended)
-- npm or yarn
+- Document Intelligence Vault: Supports PDF, DOCX, and XLSX document ingestion.
+- Multi-stage AI Extraction: Processes documents through OCR, requirements and risk identification, and evidence mapping.
+- Deep Document Analysis: Provides executive summaries, key findings, chronological deadlines, and bidder eligibility matrices.
 
-### Installation
+2. Compliance and Risk Management
 
-```bash
-# Clone the repository
+- Requirements & Compliance Matrix: Tracks individual clauses using "Verified", "Inferred", and "Uncertain" confidence labels.
+- Risk & Conflict Detection: Identifies clause discrepancies and supports pre-bid clarification query drafting.
+- Evidence & Credentials Repository: Organizes ISO certifications, SOC 2 reports, audited financial statements, and other credentials.
+
+3. Workflow and Productivity
+
+- Executive Overview: Displays a dynamic readiness gauge based on evidence coverage, open risks, and clause discrepancies.
+- Action Management: Offers Kanban Board and Table List views for tracking gap-resolution activities.
+- Workflow Automation: Provides a five-stage pipeline with confidence thresholds and reviewer role assignments.
+- Global Search: Supports keyboard-driven search using "Ctrl + K" or "Cmd + K".
+
+4. AI and Analytics
+
+- Ask DocOps AI: Provides a conversational assistant grounded in document context with page citations.
+- Intelligence & SLA Analytics: Uses Recharts visualizations to display readiness trends, risk distributions, and requirement completion metrics.
+
+---
+
+🛠️ Technology Stack
+
+Technology| Purpose
+React 18| Frontend framework
+TypeScript| Type-safe development
+Vite| Development and build tooling
+Tailwind CSS| Utility-first styling
+Vanilla CSS| Custom styling and design tokens
+Lucide React| Icon library
+Recharts| Data visualization
+Inter| Primary typography
+JetBrains Mono| Monospaced typography
+
+---
+
+🚀 Getting Started
+
+Follow these steps to run DocOps AI locally.
+
+Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js (version 18 or later recommended)
+- npm or Yarn
+- Git
+
+Installation
+
+Step 1: Clone the repository
+
 git clone https://github.com/KrishKumar3k/DocOps_AI.git
+
+Step 2: Navigate to the project folder
+
 cd DocOps_AI
 
-# Install dependencies
+Step 3: Install dependencies
+
 npm install
 
-# Start development server
+Step 4: Start the development server
+
 npm run dev
-```
 
-The application will be available at `http://localhost:3000/`.
-
-### Production Build
-
-```bash
-npm run build
-npm run preview
-```
+Open the local URL displayed by Vite in your terminal. The configured development port is "3000".
 
 ---
 
-## 🔒 Security & Privacy Governance
+📦 Production Build
 
-- **Deterministic Grounding**: Every AI finding is cited with exact page numbers and OCR snippets.
-- **Zero Confidential Leakage**: No API keys, credentials, or private workspace data committed.
-- **PII Redaction**: Configurable masking for sensitive identity and banking details.
+To create a production-ready build, run:
+
+npm run build
+
+To preview the production build locally:
+
+npm run preview
+
+---
+
+🔒 Security & Privacy Governance
+
+DocOps AI includes security-focused capabilities designed to support responsible document handling.
+
+- Deterministic Grounding: AI findings are associated with document page references and OCR snippets.
+- Credential Protection: API keys, passwords, and private workspace information should never be committed to the repository.
+- PII Redaction: Supports configurable masking of sensitive identity and banking information.
+
+Always review files before committing or sharing them to avoid exposing confidential information.
+
+---
+
+DocOps AI — Turning Complex Documents into Actionable Intelligence..
